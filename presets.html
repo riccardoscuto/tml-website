@@ -1,162 +1,18 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Included Presets — Texture Layer Manager</title>
-    <meta name="description" content="The 13 preset materials that ship with Texture Layer Manager — photoreal surfaces, stylised NPR, image-driven effects and emissive looks. Each is a real, editable layer stack you can take apart, and presets save/load as .tlm files.">
-    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="css/fonts.css">
-    <link rel="stylesheet" href="css/variables.css">
-    <link rel="stylesheet" href="css/base.css">
-    <link rel="stylesheet" href="css/layout.css">
-    <link rel="stylesheet" href="css/components.css">
-    <link rel="stylesheet" href="css/sections.css">
-    <link rel="stylesheet" href="css/animations.css">
-    <link rel="stylesheet" href="css/polish.css?v=6">
-    <link rel="stylesheet" href="css/bold.css">
-</head>
-
-<body>
-    <nav class="nav nav--scrolled" id="nav">
-        <div class="nav__inner">
-            <a href="index.html" class="nav__brand">
-                <svg class="nav__logo" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
-          <rect width="32" height="32" rx="6" fill="#ff6a3d"/>
-          <text x="16" y="22" text-anchor="middle" fill="#fff" font-size="14" font-weight="700" font-family="Inter,sans-serif">TL</text>
-        </svg>
-                <span class="nav__brand-text">Texture Layer Manager</span>
-            </a>
-            <div class="nav__links" id="nav-links">
-                <a href="index.html#overview" class="nav__link">Overview</a>
-                <a href="index.html#layer-types" class="nav__link">Layers</a>
-                <a href="features.html" class="nav__link">Features</a>
-                <a href="index.html#channels" class="nav__link">Output</a>
-                <a href="index.html#pbr-channels" class="nav__link">PBR</a>
-                <a href="index.html#export" class="nav__link">Export</a>
-            </div>
-            <div class="nav__actions">
-                <a href="https://eihort.gumroad.com/l/tlm" target="_blank" rel="noopener" class="btn btn--primary btn--sm nav__cta">Gumroad &mdash; $10.00</a>
-                <a href="https://superhivemarket.com/products/257563" target="_blank" rel="noopener" class="btn btn--outline btn--sm nav__cta">Superhive &mdash; $10.00</a>
-            </div>
-            <button class="nav__hamburger" id="nav-hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
-        </div>
-    </nav>
-
-    <main id="main">
-
-    <header class="section layerhero">
-        <div class="section__inner">
-            <a href="index.html" class="layerhero__back">&larr; Back to home</a>
-            <p class="section__eyebrow reveal">Included presets</p>
-            <h1 class="layerhero__title reveal">13 preset materials</h1>
-            <p class="layerhero__lead reveal">Each preset is a real, editable layer stack &mdash; not a baked image. Load one as a starting point, or open it up to see exactly how the look is built. Save your own and share them as <code>.tlm</code> files.</p>
-        </div>
-    </header>
-
-    <section class="section presets-section">
-        <div class="section__inner">
-            <div class="presets__strip reveal">
-                <div class="presets__card">
-                    <div class="presets__preview presets__preview--bronze-verdigris-patina" role="img" aria-label="Bronze Verdigris Patina preset"></div>
-                    <h4>Bronze Verdigris</h4>
-                    <p>Cast bronze with green patina pooling in the cavities and polished high edges &mdash; an AO/curvature mask driving colour, roughness and bump.</p>
-                </div>
-                <div class="presets__card">
-                    <div class="presets__preview presets__preview--mars" role="img" aria-label="Mars Regolith preset"></div>
-                    <h4>Mars Regolith</h4>
-                    <p>Iron-oxide dust with drift mottling and a dry, rocky micro-surface &mdash; fully procedural, no textures.</p>
-                </div>
-                <div class="presets__card">
-                    <div class="presets__preview presets__preview--coral-rock" role="img" aria-label="Coral Rock preset"></div>
-                    <h4>Coral Rock</h4>
-                    <p>Porous coral stone with real geometric displacement &mdash; Voronoi cells and layered noise carve the surface.</p>
-                </div>
-                <div class="presets__card">
-                    <div class="presets__preview presets__preview--galaxy-marble" role="img" aria-label="Galaxy Marble preset"></div>
-                    <h4>Galaxy Marble</h4>
-                    <p>Black marble with swirling cosmic veins in violet and gold, from a distorted multi-stop colour ramp.</p>
-                </div>
-                <div class="presets__card">
-                    <div class="presets__preview presets__preview--anime-genshin-hero" role="img" aria-label="Anime Cel-Shaded preset"></div>
-                    <h4>Anime Cel-Shaded</h4>
-                    <p>Hard NdotL shadow bands and a rim light &mdash; crisp cel-shading driven by the light angle, no node wiring.</p>
-                </div>
-                <div class="presets__card">
-                    <div class="presets__preview presets__preview--watercolor" role="img" aria-label="Watercolor preset"></div>
-                    <h4>Watercolor</h4>
-                    <p>Soft painterly washes with paper-grain breakup &mdash; a stylised, hand-illustrated look.</p>
-                </div>
-                <div class="presets__card">
-                    <div class="presets__preview presets__preview--wireframe" role="img" aria-label="Wireframe preset"></div>
-                    <h4>Wireframe</h4>
-                    <p>An emissive wireframe overlay from the real mesh edges &mdash; for tech and blueprint renders.</p>
-                </div>
-                <div class="presets__card">
-                    <div class="presets__preview presets__preview--holo-card" role="img" aria-label="Holographic Card preset"></div>
-                    <h4>Holographic Card</h4>
-                    <p>Your artwork under a view-dependent rainbow foil that scrolls as the card turns &mdash; five switchable foil patterns.</p>
-                </div>
-                <div class="presets__card">
-                    <div class="presets__preview presets__preview--plasma-core" role="img" aria-label="Plasma Core preset"></div>
-                    <h4>Plasma Core</h4>
-                    <p>Roiling emissive plasma &mdash; a molten ball of energy driven by animated noise.</p>
-                </div>
-                <div class="presets__card">
-                    <div class="presets__preview presets__preview--burn-dissolve" role="img" aria-label="Burn Dissolve preset"></div>
-                    <h4>Burn Dissolve</h4>
-                    <p>A procedural burn-away with a glowing ember edge &mdash; one slider drives the dissolve from 0 to 100%.</p>
-                </div>
-                <div class="presets__card">
-                    <div class="presets__preview presets__preview--oil-slick" role="img" aria-label="Iridescent Oil Slick preset"></div>
-                    <h4>Iridescent Oil Slick</h4>
-                    <p>A wet black surface with petrol-rainbow swirls, masked by Fresnel so the colour rides the grazing angle.</p>
-                </div>
-                <div class="presets__card">
-                    <div class="presets__preview presets__preview--mirror" role="img" aria-label="Chrome Mirror preset"></div>
-                    <h4>Chrome Mirror</h4>
-                    <p>Flawless specular chrome &mdash; a quick way to check lighting and reflections on a model.</p>
-                </div>
-                <div class="presets__card">
-                    <div class="presets__preview presets__preview--inverted-checker" role="img" aria-label="Inverted Checker preset"></div>
-                    <h4>Inverted Checker</h4>
-                    <p>A crisp UV checker &mdash; instant scale and seam reference while you work.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="section ctaband">
-        <div class="ctaband__inner reveal">
-            <h2>All 13 ship in the pack.</h2>
-            <p>Load any of them, open the stack to see how it&rsquo;s built, and remix it into your own look &mdash; then save and share it as a <code>.tlm</code> file.</p>
-            <div style="display:flex;gap:var(--space-4);justify-content:center;flex-wrap:wrap;margin:var(--space-6) 0 var(--space-4)">
-                <a href="https://eihort.gumroad.com/l/tlm" target="_blank" rel="noopener" class="btn btn--primary btn--lg">Get on Gumroad &mdash; $10.00</a>
-                <a href="https://superhivemarket.com/products/257563" target="_blank" rel="noopener" class="btn btn--outline btn--lg">Get on Superhive &mdash; $10.00</a>
-            </div>
-            <p class="ctaband__note">One-time purchase &middot; free updates &middot; Blender 5.x</p>
-        </div>
-    </section>
-
-    </main>
-
-    <footer class="footer">
-        <div class="footer__inner">
-            <div class="footer__brand">
-                <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
-          <rect width="32" height="32" rx="6" fill="#ff6a3d"/>
-          <text x="16" y="22" text-anchor="middle" fill="#fff" font-size="14" font-weight="700" font-family="Inter,sans-serif">TL</text>
-        </svg>
-                <span>Texture Layer Manager</span>
-            </div>
-            <div class="footer__links">
-                <a href="index.html">Home</a><a href="https://eihort.gumroad.com/l/tlm" target="_blank" rel="noopener">Gumroad</a><a href="https://superhivemarket.com/products/257563" target="_blank" rel="noopener">Superhive</a><a href="privacy.html">Privacy</a>
-            </div>
-            <p class="footer__copy">Made for Blender artists. &copy; 2026 Texture Layer Manager.</p>
-        </div>
-    </footer>
-    <script src="js/main.js"></script>
-</body>
-
-</html>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Material library | Texture Layer Manager 2.0</title><meta name="description" content="See all 16 editable presets, including Amethyst, Ruby and Tide Glaze.">
+<link rel="canonical" href="https://texturelayermanager.netlify.app/presets.html">
+<meta property="og:url" content="https://texturelayermanager.netlify.app/presets.html"><meta property="og:type" content="website">
+<meta property="og:title" content="Material library | Texture Layer Manager 2.0"><meta property="og:description" content="See all 16 editable presets, including Amethyst, Ruby and Tide Glaze.">
+<meta property="og:image" content="https://texturelayermanager.netlify.app/assets/v2/share.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#111313">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/studio.css"><script defer src="js/studio.js"></script>
+<link rel="stylesheet" href="css/learn.css"><script defer src="js/learn.js"></script></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><path fill="#f3a978" d="M1 12 20 2l19 10-19 10z"/><path fill="#ffc599" d="M1 20l5-3 14 8 14-8 5 3-19 10z"/><path fill="#ffe2c8" d="M1 28l5-3 14 8 14-8 5 3-19 10z"/></svg><span>Texture Layer Manager</span></a><nav aria-label="Main"><a href="watch.html">Watch</a><a href="features.html">Features</a><a href="materials.html">Materials</a><a aria-current="page" href="presets.html">Presets</a></nav><a href="#get" class="button mini">Get TLM <span aria-hidden="true">↘</span></a></div></header>
+<main id="main" class="wrap"><div class="intro"><div class="kicker">Included presets</div><h1>Explore 16 editable materials.</h1><p class="lead">Open Material Library and use the info button to inspect a stack. Apply it to a spare material, or choose Merge with existing to keep your layers. The gallery uses Suzanne to compare finishes and a flat card for the foil.</p></div><div class="filters" role="group" aria-label="Filter presets"><button aria-pressed="true" data-filter="all">All 16</button><button aria-pressed="false" data-filter="0">Metal &amp; finishes</button><button aria-pressed="false" data-filter="1">Stone &amp; ceramics</button><button aria-pressed="false" data-filter="2">Stylized</button><button aria-pressed="false" data-filter="3">Effects</button><button aria-pressed="false" data-filter="4">Crystals</button></div><div class="presets"><article data-type="0"><div class="sample"><img src="assets/images/presets/bronze-verdigris-patina.png" loading="lazy" alt="Suzanne with Bronze Verdigris Patina applied"></div><h3>Bronze Verdigris Patina</h3><small>Metal &amp; finishes</small><p>A green patina settles into the recesses of polished bronze.</p><details><summary>Try a layer</summary><p>Compare Verdigris Patina and Bright Bronze Edges on a shape with cavities.</p></details></article><article data-type="0"><div class="sample"><video class="foil" width="512" height="512" aria-label="A flat illustrated trading card tilts, moving rainbow foil across the drawing" controls muted loop playsinline preload="none" poster="assets/v2/poster-holo-card.webp" src="assets/videos/holo-card.mp4"></video></div><h3>Holo Card</h3><small>Metal &amp; finishes</small><p>A flat illustration with a view-dependent foil finish.</p><details><summary>Try a layer</summary><p>Switch between the five foil layers above Card Art. <a href="#holo-card">See the layer order ↗</a></p></details></article><article data-type="0"><div class="sample"><img src="assets/images/presets/mirror.png" loading="lazy" alt="Suzanne with Mirror applied"></div><h3>Mirror</h3><small>Metal &amp; finishes</small><p>Reflective metal with subtle surface variation.</p><details><summary>Try a layer</summary><p>Toggle Spots Noise under a large rectangular light.</p></details></article><article data-type="0"><div class="sample"><img src="assets/images/presets/oil-slick.png" loading="lazy" alt="Suzanne with Oil Slick applied"></div><h3>Oil Slick</h3><small>Metal &amp; finishes</small><p>Rainbow color moves across a dark, wet surface.</p><details><summary>Try a layer</summary><p>Mute Rim Shimmer and compare the glancing angles.</p></details></article><article data-type="1"><div class="sample"><img src="assets/images/presets/coral-rock.png" loading="lazy" alt="Suzanne with Coral Rock applied"></div><h3>Coral Rock</h3><small>Stone &amp; ceramics</small><p>Cellular pores break up a craggy mineral surface.</p><details><summary>Try a layer</summary><p>Hide Coral Cells to isolate the larger rock forms.</p></details></article><article data-type="1"><div class="sample"><img src="assets/images/presets/galaxy-marble.png" loading="lazy" alt="Suzanne with Galaxy Marble applied"></div><h3>Galaxy Marble</h3><small>Stone &amp; ceramics</small><p>Violet and gold veins run through a dark polished stone.</p><details><summary>Try a layer</summary><p>Adjust Galaxy Veins and compare the polish.</p></details></article><article data-type="1"><div class="sample"><img src="assets/images/presets/mars.png" loading="lazy" alt="Suzanne with Mars applied"></div><h3>Mars</h3><small>Stone &amp; ceramics</small><p>Iron-red rock with bright fissures and fine relief.</p><details><summary>Try a layer</summary><p>Compare Lava Mask Emission with the displacement layer.</p></details></article><article data-type="1"><div class="sample"><img src="assets/images/presets/tide-glaze.png" loading="lazy" alt="Suzanne with Tide Glaze applied"></div><h3>Tide Glaze</h3><small>Stone &amp; ceramics</small><p>A fine gold line separates the glaze from porous clay.</p><details><summary>Try a layer</summary><p>Widen the Gold Band mask or switch off Pores.</p></details></article><article data-type="2"><div class="sample"><img src="assets/images/presets/anime-genshin-hero.png" loading="lazy" alt="Suzanne with Anime applied"></div><h3>Anime</h3><small>Stylized</small><p>Light-driven bands give the face a graphic edge.</p><details><summary>Try a layer</summary><p>Move a light and compare the two Terminator layers.</p></details></article><article data-type="2"><div class="sample"><img src="assets/images/presets/inverted-checker.png" loading="lazy" alt="Suzanne with Inverted Checker applied"></div><h3>Inverted Checker</h3><small>Stylized</small><p>A high-contrast checker for inspecting pattern placement.</p><details><summary>Try a layer</summary><p>Inspect stretching around the ears and the nose.</p></details></article><article data-type="2"><div class="sample"><img src="assets/images/presets/watercolor.png" loading="lazy" alt="Suzanne with Watercolor applied"></div><h3>Watercolor</h3><small>Stylized</small><p>Overlapping pigment washes create a soft painted finish.</p><details><summary>Try a layer</summary><p>Turn on Paper Grain to break up the washes.</p></details></article><article data-type="2"><div class="sample"><img src="assets/images/presets/wireframe.png" loading="lazy" alt="Suzanne with Wireframe applied"></div><h3>Wireframe</h3><small>Stylized</small><p>A bright overlay traces the mesh edges in blue.</p><details><summary>Try a layer</summary><p>Hide Wireframe to see the underlying color.</p></details></article><article data-type="3"><div class="sample"><img src="assets/images/presets/burn-dissolve.png" loading="lazy" alt="Suzanne with Burn Dissolve applied"></div><h3>Burn Dissolve</h3><small>Effects</small><p>An ember line runs along a disappearing surface.</p><details><summary>Try a layer</summary><p>Move the Burn pattern offset to advance the edge.</p></details></article><article data-type="3"><div class="sample"><img src="assets/images/presets/plasma-core.png" loading="lazy" alt="Suzanne with Plasma Core applied"></div><h3>Plasma Core</h3><small>Effects</small><p>An emissive center with warmer and cooler filaments.</p><details><summary>Try a layer</summary><p>Compare RedGlowMass with BlueInfusion.</p></details></article><article data-type="4"><div class="sample"><img src="assets/images/presets/amethyst.png" loading="lazy" alt="Suzanne with Amethyst applied"></div><h3>Amethyst</h3><small>Crystals</small><p>Layers of violet with pale tips and fine fractures.</p><details><summary>Try a layer</summary><p>Toggle Frosted Tip or change Violet Core.</p></details></article><article data-type="4"><div class="sample"><img src="assets/images/presets/ruby.png" loading="lazy" alt="Suzanne with Ruby applied"></div><h3>Ruby</h3><small>Crystals</small><p>A rose-red crystal with a warm glow from an Emission block.</p><details><summary>Try a layer</summary><p>Hide the Emission block to inspect transmission alone.</p></details></article></div><p role="status" id="filter-info"></p><aside>Most previews here use Suzanne, Blender’s monkey head. Holo Card uses flat artwork. The in-app library uses different preview shapes. For Bronze Verdigris Patina, try a shape with recesses. For absorbing glass, use a closed mesh with thickness.</aside><section class="pair " id="newstoneceramics"><div><div class="kicker">New · Stone & ceramics</div><h2>Tide Glaze</h2><p>A narrow line of gold follows an irregular glaze edge. Signal Band places the line. Pores adds small pits to the exposed clay.</p><a class="textlink" href="layers/signal.html">Widen the gold band <span aria-hidden="true">↗</span></a></div><div class="picture"><img src="assets/v2/tide4.webp" alt="Ceramic bowl with a turquoise glaze and gold band" loading="lazy"></div></section><section class="pair rev" id="detail"><div><div class="kicker">Try the layers</div><h2>A closer look at the clay.</h2><p>Toggle the gold band and the small surface pits independently in this close-up of the glaze study. The gold follows the same edge even when you hide the pits.</p></div><div class="picture"><div class="frame" id="clay"><img src="assets/v2/tide3.webp" alt="Gold band and small pits in clay" loading="lazy"><div class="switches"><button data-value="1" aria-pressed="true"><i></i>Gold band</button><button data-value="2" aria-pressed="true"><i></i>Pores</button></div></div></div></section><section class="pair rev" id="amethyst"><div><div class="kicker">New · Crystals</div><h2>Amethyst</h2><p>Change Violet Core or hide Frosted Tip and Quartz Seam. Use a bright light behind a closed crystal mesh to see the absorption.</p><p>The preset supplies the material. The facets belong to the mesh.</p></div><div class="picture"><img src="assets/v2/amethyst.webp" alt="Violet crystal cluster" loading="lazy"></div></section><section class="pair " id="ruby"><div><div class="kicker">New · Crystals</div><h2>Ruby</h2><p>A warm additive Emission block brightens the transmitted color. Switch off Emission to see the glass by itself. Compare thin shards and the deep center in Cycles.</p></div><div class="picture"><img src="assets/v2/ruby.webp" alt="Ruby crystal material on faceted geometry" loading="lazy"></div></section>
+<section id="holo-card" class="pair rev"><div><div class="kicker">2D artwork · Holo Card</div><h2>Put a moving finish on a flat image.</h2><p>Look at the white areas as the card turns. The rainbow moves across the printed artwork. The UV image stays fixed while the foil responds to the viewing angle. The film uses a Suzanne illustration. The 2.0 preset opens with different artwork.</p><p>Open <b>Material Library → Holo Card</b> on a UV-mapped plane. Use the eye beside <b>Foil A</b> to hide it. Turn on <b>Foil D</b> to trade diagonal bands for concentric rings.</p><details><summary>Explore the nine-layer stack</summary><div><ol><li><b>01 · Card Art</b>On a copy of the preset, choose Add Layer → Import Texture. Select Base Color and move the new layer below the foil patterns. Hide 01 Card Art and keep your new image visible.</li><li><b>02–06 · Five foil designs</b>Try Diagonal, Counter-Diag, Vertical, Rings or Spiral. Keep one visible at a time for a clean comparison.</li><li><b>07–09 · Surface finish</b>Foil Hue Shift changes the rainbow response. Holo Sparkle adds fine highlights. Raise the opacity of Foil Microbump from zero to try the relief.</li></ol><a class="screen" href="assets/v2/foil.webp"><img src="assets/v2/foil.webp" loading="lazy" alt="Holo Card on a plane in Blender with TLM 2.0 and foil layers"><span>View full screenshot ↗</span></a></div></details></div><div class="picture"><video class="foil" width="512" height="512" aria-label="A flat illustrated trading card tilts, moving rainbow foil across the drawing" controls muted loop playsinline preload="none" poster="assets/v2/poster-holo-card.webp" src="assets/videos/holo-card.mp4"></video></div></section><section class="buy" id="get"><div><div class="kicker">Texture Layer Manager · 2.0</div><h2>Get TLM for Blender</h2><p>Choose your store. Each listing shows the current version, price and license.</p></div><div class="stores"><a href="https://eihort.gumroad.com/l/tlm" class="store">Gumroad <span aria-hidden="true">↗</span></a><a href="https://www.blendkit.com/asset-gallery-detail/0c579cdc-7c9d-4738-90f9-d22e0b6ff810/" class="store">BlendKit <span aria-hidden="true">↗</span></a><a href="https://superhivemarket.com/products/texture-layer-manager" class="store">Superhive <span aria-hidden="true">↗</span></a></div></section>
+</main><footer><div class="wrap"><a class="brand" href="index.html"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><path fill="#f3a978" d="M1 12 20 2l19 10-19 10z"/><path fill="#ffc599" d="M1 20l5-3 14 8 14-8 5 3-19 10z"/><path fill="#ffe2c8" d="M1 28l5-3 14 8 14-8 5 3-19 10z"/></svg><span>Texture Layer Manager</span></a><div class="end"><a href="watch.html">Video lessons</a><a href="features.html#compatibility">Compatibility</a><a href="privacy.html">Privacy</a><a href="index.html#faq">FAQ</a><span>© Eihort</span></div></div></footer>
+</body></html>

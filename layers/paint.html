@@ -1,162 +1,18 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Paint Layer — Texture Layer Manager</title>
-    <meta name="description" content="The Paint layer: a per-layer image texture (512–4096) you brush on with Blender's paint tools — full alpha, per-layer blend modes, paintable into any PBR channel.">
-    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="../css/fonts.css">
-    <link rel="stylesheet" href="../css/variables.css">
-    <link rel="stylesheet" href="../css/base.css">
-    <link rel="stylesheet" href="../css/layout.css">
-    <link rel="stylesheet" href="../css/components.css">
-    <link rel="stylesheet" href="../css/sections.css">
-    <link rel="stylesheet" href="../css/bento.css">
-    <link rel="stylesheet" href="../css/animations.css">
-    <link rel="stylesheet" href="../css/polish.css?v=6">
-    <link rel="stylesheet" href="../css/bold.css">
-</head>
-
-<body>
-    <nav class="nav nav--scrolled" id="nav">
-        <div class="nav__inner">
-            <a href="../index.html" class="nav__brand">
-                <svg class="nav__logo" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
-          <rect width="32" height="32" rx="6" fill="#ff6a3d"/>
-          <text x="16" y="22" text-anchor="middle" fill="#fff" font-size="14" font-weight="700" font-family="Inter,sans-serif">TL</text>
-        </svg>
-                <span class="nav__brand-text">Texture Layer Manager</span>
-            </a>
-            <div class="nav__links" id="nav-links">
-                <a href="../index.html#overview" class="nav__link">Overview</a>
-                <a href="../index.html#layer-types" class="nav__link">Layers</a>
-                <a href="../features.html" class="nav__link">Features</a>
-                <a href="../index.html#channels" class="nav__link">Output</a>
-                <a href="../index.html#pbr-channels" class="nav__link">PBR</a>
-                <a href="../index.html#export" class="nav__link">Export</a>
-            </div>
-            <div class="nav__actions">
-                <a href="https://eihort.gumroad.com/l/tlm" target="_blank" rel="noopener" class="btn btn--primary btn--sm nav__cta">Gumroad &mdash; $10.00</a>
-                <a href="https://superhivemarket.com/products/257563" target="_blank" rel="noopener" class="btn btn--outline btn--sm nav__cta">Superhive &mdash; $10.00</a>
-            </div>
-            <button class="nav__hamburger" id="nav-hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
-        </div>
-    </nav>
-
-    <main id="main">
-
-    <header class="section layerhero">
-        <div class="section__inner">
-            <a href="../index.html#layer-types" class="layerhero__back">&larr; All layer types</a>
-            <p class="section__eyebrow reveal">Layer Type &middot; Paint</p>
-            <h1 class="layerhero__title reveal">Paint Layer</h1>
-            <p class="layerhero__lead reveal">A paintable image layer: each one owns its own texture (512&ndash;4096) that you brush on with Blender&rsquo;s texture-paint tools. Use it for anything that has to sit in an exact place on the model.</p>
-        </div>
-    </header>
-
-    <section class="section">
-        <div class="section__inner layerdetail">
-            <div class="layerdetail__media reveal">
-                <video class="layerclip" controls autoplay muted loop playsinline poster="../assets/images/layers/paintSite.png">
-          <source src="../assets/videos/paintVideo.mp4" type="video/mp4">
-        </video>
-                <p class="layerclip__cap">A paint layer &mdash; brushing a stroke straight onto the model, live.</p>
-            </div>
-            <div class="layerdetail__text reveal">
-                <h2>What it does</h2>
-                <p>A paint layer is a real image texture bound to the layer. You pick its resolution, then paint on it with Blender&rsquo;s native texture-paint brushes and see the strokes composite into the material live.</p>
-                <p>Because it&rsquo;s an image mapped through the model&rsquo;s UVs, it&rsquo;s the right tool whenever position matters &mdash; a logo on a panel, a decal, hand-placed grime, lettering. (Paint and image layers are the part of TLM that uses
-                    your UVs; procedural and mask layers don&rsquo;t.)</p>
-            </div>
-        </div>
-    </section>
-
-    <section class="section blend-section">
-        <div class="section__inner">
-            <p class="section__eyebrow reveal">Controls</p>
-            <h2 class="section__title reveal">What you get on a paint layer.</h2>
-            <div class="bento bento--grid reveal">
-                <div class="bento__tile">
-                    <h3>Per-layer resolution</h3>
-                    <p>512, 1024, 2048 or 4096 &mdash; spend texture memory only where the detail is needed.</p>
-                </div>
-                <div class="bento__tile">
-                    <h3>Full alpha</h3>
-                    <p>Unpainted / transparent areas let the layers below show through, so decals don&rsquo;t need a separate mask.</p>
-                </div>
-                <div class="bento__tile">
-                    <h3>Paints into any channel</h3>
-                    <p>Route the layer to Roughness, Emission or Bump and paint <em>that</em> channel directly, not just Base Color.</p>
-                </div>
-                <div class="bento__tile">
-                    <h3>Live viewport</h3>
-                    <p>Strokes update the composited material in real time &mdash; no bake, no rebuild.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="section masks-section">
-        <div class="section__inner">
-            <p class="section__eyebrow reveal">In practice</p>
-            <h2 class="section__title reveal">A decal that stays exactly where you put it.</h2>
-            <div class="branching__grid reveal">
-                <div class="branching__example">
-                    <span class="badge">Logo on a panel</span>
-                    <ul class="branching__list">
-                        <li><span class="branching__ch">Paint</span> stamp the logo onto the surface.</li>
-                        <li><span class="branching__ch">Alpha</span> the area around it stays transparent &mdash; lower layers read through.</li>
-                        <li><span class="branching__ch">Multiply</span> add a second paint layer for grime worked into the seams.</li>
-                    </ul>
-                </div>
-                <div class="branching__example">
-                    <span class="badge">Good to know</span>
-                    <ul class="branching__list">
-                        <li><span class="branching__ch">It&rsquo;s just a layer</span> &mdash; reorder it, mask it, fade its opacity like any other.</li>
-                        <li><span class="branching__ch">Needs UVs</span> &mdash; the image follows the model&rsquo;s unwrap.</li>
-                        <li><span class="branching__ch">Any channel</span> &mdash; paint straight into Roughness or Emission too.</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="section">
-        <div class="section__inner">
-            <h2 class="section__title reveal">The layer types</h2>
-            <div class="layernav reveal">
-                <a class="layernav__item" href="adjustment.html">Adjustment</a>
-                <a class="layernav__item" href="fill.html">Fill</a>
-                <a class="layernav__item layernav__item--active" href="paint.html">Paint</a>
-                <a class="layernav__item" href="procedural.html">Procedural</a>
-                <a class="layernav__item" href="reference.html">Reference</a>
-            </div>
-            <div style="text-align:center;margin-top:var(--space-8)">
-                <a href="https://eihort.gumroad.com/l/tlm" target="_blank" rel="noopener" class="btn btn--primary btn--lg">Get TLM on Gumroad &mdash; $10.00</a>
-            </div>
-        </div>
-    </section>
-
-    </main>
-
-    <footer class="footer">
-        <div class="footer__inner">
-            <div class="footer__brand">
-                <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
-          <rect width="32" height="32" rx="6" fill="#ff6a3d"/>
-          <text x="16" y="22" text-anchor="middle" fill="#fff" font-size="14" font-weight="700" font-family="Inter,sans-serif">TL</text>
-        </svg>
-                <span>Texture Layer Manager</span>
-            </div>
-            <div class="footer__links">
-                <a href="../index.html">Home</a><a href="https://eihort.gumroad.com/l/tlm" target="_blank" rel="noopener">Gumroad</a><a href="https://superhivemarket.com/products/257563" target="_blank" rel="noopener">Superhive</a><a href="../privacy.html">Privacy</a>
-            </div>
-            <p class="footer__copy">Made for Blender artists. &copy; 2026 Texture Layer Manager.</p>
-        </div>
-    </footer>
-    <script src="../js/main.js"></script>
-</body>
-
-</html>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paint layers | Texture Layer Manager 2.0</title><meta name="description" content="Paint a color or paint a mask on a UV image. With a mask, you can change the finish without repainting the shape.">
+<link rel="canonical" href="https://texturelayermanager.netlify.app/layers/paint.html">
+<meta property="og:url" content="https://texturelayermanager.netlify.app/layers/paint.html"><meta property="og:type" content="website">
+<meta property="og:title" content="Paint layers | Texture Layer Manager 2.0"><meta property="og:description" content="Paint a color or paint a mask on a UV image. With a mask, you can change the finish without repainting the shape.">
+<meta property="og:image" content="https://texturelayermanager.netlify.app/assets/v2/share.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#111313">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg"><link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/studio.css"><script defer src="../js/studio.js"></script>
+<link rel="stylesheet" href="../css/learn.css"><script defer src="../js/learn.js"></script></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="../index.html"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><path fill="#f3a978" d="M1 12 20 2l19 10-19 10z"/><path fill="#ffc599" d="M1 20l5-3 14 8 14-8 5 3-19 10z"/><path fill="#ffe2c8" d="M1 28l5-3 14 8 14-8 5 3-19 10z"/></svg><span>Texture Layer Manager</span></a><nav aria-label="Main"><a href="../watch.html">Watch</a><a href="../features.html">Features</a><a href="../materials.html">Materials</a><a href="../presets.html">Presets</a></nav><a href="#get" class="button mini">Get TLM <span aria-hidden="true">↘</span></a></div></header>
+<main id="main" class="wrap"><div class="layernav"><a class="textlink" href="../features.html#layer-types">All layer types <span aria-hidden="true">↗</span></a></div><div class="intro"><div class="kicker">Layer 02 / 07 · Paint</div><h1>Paint only where the light belongs.</h1><p class="lead">Paint a color or paint a mask on a UV image. With a mask, you can change the finish without repainting the shape.</p></div><section class="lesson-film"><div><figure class="record"><video controls muted playsinline preload="none" poster="../assets/recordings/04-paint.webp" src="../assets/recordings/04-paint.mp4" aria-label="Paint a stroke, then hide it to see the surface underneath."></video><figcaption>Recorded in TLM 1.2.8 · 21 s</figcaption></figure></div><div><div class="kicker">Watch in Blender</div><h2>Paint a stroke, then hide it to see the surface underneath.</h2><p>Choose Add Layer → Paint. Click Set Paint Target, then use Texture Paint to draw a stroke on Suzanne’s forehead. Click the eye icon next to Paint to compare.</p><a class="textlink" href="../watch.html#clip-paint">Watch the series <span aria-hidden="true">↗</span></a></div></section><section class="lesson"><div><img src="../assets/v2/nido11.webp" alt="Paint a line over glass" fetchpriority="high"><small>Material study · Paint</small></div><div><h2>Paint a line over glass</h2><ol><li>Select the UV map and choose Add Surface → Glass. Add an Emission surface above it and set its operation to Add.</li><li>Select the Emission block and add a Paint layer inside it. Set Output to Coverage. Select the Fill in the same block and choose warm yellow for the light.</li><li>Return to the Paint layer. Choose Paint Reveal and draw a stroke. Use Paint Erase to remove part of it. Change Strength on the Emission block to brighten the stroke.</li><li>For painted colors instead, set the Paint output to Color + Alpha. Hide any full-surface color Fill inside Emission to isolate the strokes.</li></ol><aside>In Coverage, white reveals and black hides. Check Set Paint Target, then save or pack the image before you share the file.</aside></div></section><section id="controls" class="chapter "><div class="kicker">Controls · Paint</div><h2>What to change next.</h2><p class="lead">Try one control at a time and compare with the layer hidden.</p><dl class="keys"><div><dt>Canvas</dt><dd>Choose 512, 1024, 2048 or 4096 pixels per side. For UV painting, choose the intended UV before creating the first layer. Check Set Paint Target before drawing.</dd></div><div><dt>Images and decals</dt><dd>Use Add Layer → Import Texture or Paste Image. A transparent image lets the underlying surface show around a logo. Use Pixelate to turn artwork into cells.</dd></div><div><dt>Placement</dt><dd>Check how the image repeats and how Blender interpolates its pixels. Adjust position, rotation and scale. Image projections include Flat, Box, Sphere and Tube. Check seams before painting near the edge.</dd></div><div><dt>Light and opacity</dt><dd>Inside a surface block, Coverage uses the image as a mask. Choose Color + Alpha to use the painted colors. Strength belongs to the Emission block.</dd></div></dl></section><section id="foil" class="pair "><div><div class="kicker">Artwork · Holo Card</div><h2>Take a drawing into 3D.</h2><p>Keep the image in the lowest layer. Place the foil above it and tilt the plane to see the finish respond to your view.</p><a class="textlink" href="../index.html#holo-card">Explore the foil stack <span aria-hidden="true">↗</span></a></div><div class="picture"><video class="foil" width="512" height="512" aria-label="A flat illustrated trading card tilts, moving rainbow foil across the drawing" controls muted loop playsinline preload="none" poster="../assets/v2/poster-holo-card.webp" src="../assets/videos/holo-card.mp4"></video></div></section><section class="band"><div class="kicker">Learn the stack</div><h2>Explore the layer types.</h2><div class="guidegrid"><a id="tab-fill" href="../layers/fill.html"><h3>Fill<span aria-hidden="true">↗</span></h3><p>Start with a solid color. Set Roughness, Metallic and other channels independently.</p></a><a id="tab-paint" href="../layers/paint.html"><h3>Paint<span aria-hidden="true">↗</span></h3><p>Paint a color or paint a mask on a UV image. With a mask, you can change the finish without repainting the shape.</p></a><a id="tab-procedural" href="../layers/procedural.html"><h3>Procedural<span aria-hidden="true">↗</span></h3><p>Choose Object, Generated or UV coordinates for a pattern. Use the Color Ramp to set its colors and transitions.</p></a><a id="tab-adjustment" href="../layers/adjustment.html"><h3>Adjustment<span aria-hidden="true">↗</span></h3><p>Use Hue/Saturation, Levels or Color Balance to adjust the layers below.</p></a><a id="tab-reference" href="../layers/reference.html"><h3>Reference<span aria-hidden="true">↗</span></h3><p>Reuse a layer’s finished color or give its original pattern a different color ramp.</p></a><a id="tab-group" href="../layers/group.html"><h3>Group<span aria-hidden="true">↗</span></h3><p>Group layers to control their opacity together. Use a surface block when those layers need their own shader.</p></a><a id="tab-signal" href="../layers/signal.html"><h3>Signal<span aria-hidden="true">↗</span></h3><p>Use one grayscale pattern for a mask, bump height or roughness in Mix A/B.</p></a></div></section>
+<section class="buy" id="get"><div><div class="kicker">Texture Layer Manager · 2.0</div><h2>Get TLM for Blender</h2><p>Choose your store. Each listing shows the current version, price and license.</p></div><div class="stores"><a href="https://eihort.gumroad.com/l/tlm" class="store">Gumroad <span aria-hidden="true">↗</span></a><a href="https://www.blendkit.com/asset-gallery-detail/0c579cdc-7c9d-4738-90f9-d22e0b6ff810/" class="store">BlendKit <span aria-hidden="true">↗</span></a><a href="https://superhivemarket.com/products/texture-layer-manager" class="store">Superhive <span aria-hidden="true">↗</span></a></div></section>
+</main><footer><div class="wrap"><a class="brand" href="../index.html"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><path fill="#f3a978" d="M1 12 20 2l19 10-19 10z"/><path fill="#ffc599" d="M1 20l5-3 14 8 14-8 5 3-19 10z"/><path fill="#ffe2c8" d="M1 28l5-3 14 8 14-8 5 3-19 10z"/></svg><span>Texture Layer Manager</span></a><div class="end"><a href="../watch.html">Video lessons</a><a href="../features.html#compatibility">Compatibility</a><a href="../privacy.html">Privacy</a><a href="../index.html#faq">FAQ</a><span>© Eihort</span></div></div></footer>
+</body></html>

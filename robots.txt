@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://texturelayermanager.netlify.app/sitemap.xml

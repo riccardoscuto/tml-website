@@ -1,163 +1,28 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reference Layer — Texture Layer Manager</title>
-    <meta name="description" content="The Reference layer: reuse one layer's pattern as the source for others, each with its own blend, mask and channel routing. Build a wear mask once and drive colour, metallic, roughness and bump from it — no baking.">
-    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="../css/fonts.css">
-    <link rel="stylesheet" href="../css/variables.css">
-    <link rel="stylesheet" href="../css/base.css">
-    <link rel="stylesheet" href="../css/layout.css">
-    <link rel="stylesheet" href="../css/components.css">
-    <link rel="stylesheet" href="../css/sections.css">
-    <link rel="stylesheet" href="../css/bento.css">
-    <link rel="stylesheet" href="../css/animations.css">
-    <link rel="stylesheet" href="../css/polish.css?v=6">
-    <link rel="stylesheet" href="../css/bold.css">
-</head>
-
-<body>
-    <nav class="nav nav--scrolled" id="nav">
-        <div class="nav__inner">
-            <a href="../index.html" class="nav__brand">
-                <svg class="nav__logo" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
-          <rect width="32" height="32" rx="6" fill="#ff6a3d"/>
-          <text x="16" y="22" text-anchor="middle" fill="#fff" font-size="14" font-weight="700" font-family="Inter,sans-serif">TL</text>
-        </svg>
-                <span class="nav__brand-text">Texture Layer Manager</span>
-            </a>
-            <div class="nav__links" id="nav-links">
-                <a href="../index.html#overview" class="nav__link">Overview</a>
-                <a href="../index.html#layer-types" class="nav__link">Layers</a>
-                <a href="../features.html" class="nav__link">Features</a>
-                <a href="../index.html#channels" class="nav__link">Output</a>
-                <a href="../index.html#pbr-channels" class="nav__link">PBR</a>
-                <a href="../index.html#export" class="nav__link">Export</a>
-            </div>
-            <div class="nav__actions">
-                <a href="https://eihort.gumroad.com/l/tlm" target="_blank" rel="noopener" class="btn btn--primary btn--sm nav__cta">Gumroad &mdash; $10.00</a>
-                <a href="https://superhivemarket.com/products/257563" target="_blank" rel="noopener" class="btn btn--outline btn--sm nav__cta">Superhive &mdash; $10.00</a>
-            </div>
-            <button class="nav__hamburger" id="nav-hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
-        </div>
-    </nav>
-
-    <main id="main">
-
-    <header class="section layerhero">
-        <div class="section__inner">
-            <a href="../index.html#layer-types" class="layerhero__back">&larr; All layer types</a>
-            <p class="section__eyebrow reveal">Layer Type &middot; Reference</p>
-            <h1 class="layerhero__title reveal">Reference Layer</h1>
-            <p class="layerhero__lead reveal">Reuse one layer&rsquo;s pattern as the source for others &mdash; each with its own blend, opacity, mask and channel routing. It&rsquo;s how you build a reusable smart material in Blender, with no baking.</p>
-        </div>
-    </header>
-
-    <section class="section">
-        <div class="section__inner layerdetail">
-            <div class="layerdetail__media reveal">
-                <video class="layerclip" controls autoplay muted loop playsinline poster="../assets/images/layers/refSite.png">
-          <source src="../assets/videos/refVideo.mp4" type="video/mp4">
-        </video>
-                <p class="layerclip__cap">One chip mask, referenced into base colour, roughness and bump at once.</p>
-            </div>
-            <div class="layerdetail__text reveal">
-                <h2>What it does</h2>
-                <p>A reference layer doesn&rsquo;t generate its own pattern &mdash; it borrows another layer&rsquo;s. The shape is shared, but the reference keeps its own blend mode, opacity, mask and PBR routing, so the same source can behave differently
-                    in each place it&rsquo;s used.</p>
-                <p>Build a wear/chip mask once, then reference it to expose bare metal on Metallic, raise Roughness and add relief on Bump. Edit the source later and every layer that references it updates live &mdash; the &ldquo;smart material&rdquo; idea,
-                    without a bake step.</p>
-            </div>
-        </div>
-    </section>
-
-    <section class="section blend-section">
-        <div class="section__inner">
-            <p class="section__eyebrow reveal">Why it matters</p>
-            <h2 class="section__title reveal">One source, many channels &mdash; edited in one place.</h2>
-            <div class="bento bento--grid reveal">
-                <div class="bento__tile">
-                    <h3>Reuse, don&rsquo;t copy</h3>
-                    <p>Point at any layer and share its shape &mdash; no duplicated patterns to keep in sync.</p>
-                </div>
-                <div class="bento__tile">
-                    <h3>Independent behaviour</h3>
-                    <p>Each reference has its own blend, opacity and mask.</p>
-                </div>
-                <div class="bento__tile">
-                    <h3>Any channel</h3>
-                    <p>One driver can feed colour, metallic, roughness and bump separately.</p>
-                </div>
-                <div class="bento__tile">
-                    <h3>Edit once</h3>
-                    <p>Change the source and everything referencing it follows, live.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="section masks-section">
-        <div class="section__inner">
-            <p class="section__eyebrow reveal">In practice</p>
-            <h2 class="section__title reveal">One wear mask drives a worn-paint look.</h2>
-            <div class="branching__grid reveal">
-                <div class="branching__example">
-                    <span class="badge">Worn paint</span>
-                    <ul class="branching__list">
-                        <li><span class="branching__ch">Driver</span> a Voronoi / edge-wear layer = the chip mask.</li>
-                        <li><span class="branching__ch">&rarr; Metallic</span> reference it to expose bare metal on the chips.</li>
-                        <li><span class="branching__ch">&rarr; Roughness + Bump</span> reference it again for fresh, raised metal.</li>
-                    </ul>
-                </div>
-                <div class="branching__example">
-                    <span class="badge">Good to know</span>
-                    <ul class="branching__list">
-                        <li><span class="branching__ch">Live</span> &mdash; no baking, no texture round-trips.</li>
-                        <li><span class="branching__ch">Acyclic</span> &mdash; a reference can&rsquo;t point at another reference.</li>
-                        <li><span class="branching__ch">Raw or composed</span> &mdash; borrow just the source&rsquo;s raw pattern, or its full composited result.</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="section">
-        <div class="section__inner">
-            <h2 class="section__title reveal">The layer types</h2>
-            <div class="layernav reveal">
-                <a class="layernav__item" href="adjustment.html">Adjustment</a>
-                <a class="layernav__item" href="fill.html">Fill</a>
-                <a class="layernav__item" href="paint.html">Paint</a>
-                <a class="layernav__item" href="procedural.html">Procedural</a>
-                <a class="layernav__item layernav__item--active" href="reference.html">Reference</a>
-            </div>
-            <div style="text-align:center;margin-top:var(--space-8)">
-                <a href="https://eihort.gumroad.com/l/tlm" target="_blank" rel="noopener" class="btn btn--primary btn--lg">Get TLM on Gumroad &mdash; $10.00</a>
-            </div>
-        </div>
-    </section>
-
-    </main>
-
-    <footer class="footer">
-        <div class="footer__inner">
-            <div class="footer__brand">
-                <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
-          <rect width="32" height="32" rx="6" fill="#ff6a3d"/>
-          <text x="16" y="22" text-anchor="middle" fill="#fff" font-size="14" font-weight="700" font-family="Inter,sans-serif">TL</text>
-        </svg>
-                <span>Texture Layer Manager</span>
-            </div>
-            <div class="footer__links">
-                <a href="../index.html">Home</a><a href="https://eihort.gumroad.com/l/tlm" target="_blank" rel="noopener">Gumroad</a><a href="https://superhivemarket.com/products/257563" target="_blank" rel="noopener">Superhive</a><a href="../privacy.html">Privacy</a>
-            </div>
-            <p class="footer__copy">Made for Blender artists. &copy; 2026 Texture Layer Manager.</p>
-        </div>
-    </footer>
-    <script src="../js/main.js"></script>
-</body>
-
-</html>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reference layers | Texture Layer Manager 2.0</title><meta name="description" content="Reuse a layer’s finished color or give its original pattern a different color ramp.">
+<link rel="canonical" href="https://texturelayermanager.netlify.app/layers/reference.html">
+<meta property="og:url" content="https://texturelayermanager.netlify.app/layers/reference.html"><meta property="og:type" content="website">
+<meta property="og:title" content="Reference layers | Texture Layer Manager 2.0"><meta property="og:description" content="Reuse a layer’s finished color or give its original pattern a different color ramp.">
+<meta property="og:image" content="https://texturelayermanager.netlify.app/assets/v2/share.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#111313">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg"><link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/studio.css"><script defer src="../js/studio.js"></script>
+<link rel="stylesheet" href="../css/learn.css"><script defer src="../js/learn.js"></script></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="../index.html"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><path fill="#f3a978" d="M1 12 20 2l19 10-19 10z"/><path fill="#ffc599" d="M1 20l5-3 14 8 14-8 5 3-19 10z"/><path fill="#ffe2c8" d="M1 28l5-3 14 8 14-8 5 3-19 10z"/></svg><span>Texture Layer Manager</span></a><nav aria-label="Main"><a href="../watch.html">Watch</a><a href="../features.html">Features</a><a href="../materials.html">Materials</a><a href="../presets.html">Presets</a></nav><a href="#get" class="button mini">Get TLM <span aria-hidden="true">↘</span></a></div></header>
+<main id="main" class="wrap"><div class="layernav"><a class="textlink" href="../features.html#layer-types">All layer types <span aria-hidden="true">↗</span></a></div><div class="intro"><div class="kicker">Layer 05 / 07 · Reference</div><h1>Reuse a layer with a new purpose.</h1><p class="lead">Reuse a layer’s finished color or give its original pattern a different color ramp.</p></div><section class="lesson-film" id="twins" data-comparison>
+<div aria-live="polite"><figure class="record" data-frame="0"><img src="../assets/recordings/08-reference-4.webp" alt="Both panels use the same four-by-four checker. Tiles sets the pattern on the left. Light reads it through a Reference on the right." width="1008" height="632"><figcaption>Both panels use the same four-by-four checker. Tiles sets the pattern on the left. Light reads it through a Reference on the right.</figcaption></figure><figure class="record" data-frame="1" hidden><img src="../assets/recordings/08-reference-9.webp" alt="Changing Scale on the Tiles layer updates both panels. Light keeps its own cyan color and emission strength." width="1008" height="632"><figcaption>Changing Scale on the Tiles layer updates both panels. Light keeps its own cyan color and emission strength.</figcaption></figure><figure class="record" data-frame="2" hidden><img src="../assets/recordings/08-reference-off.webp" alt="Hide Light at Scale 9. The right panel goes dark while the orange squares on the left stay in place." width="1008" height="632"><figcaption>Hide Light at Scale 9. The right panel goes dark while the orange squares on the left stay in place.</figcaption></figure><figure class="record" data-frame="3" hidden><img src="../assets/recordings/08-reference-hex.webp" alt="Turn Light back on and change Tiles to Hex Grid. The orange cells and their luminous outlines now follow the same boundaries." width="1008" height="632"><figcaption>Turn Light back on and change Tiles to Hex Grid. The orange cells and their luminous outlines now follow the same boundaries.</figcaption></figure></div>
+<div><div class="kicker">Interactive study · Reference</div><h2>One pattern, two outputs.</h2>
+<p>Tiles drives Base Color on the left. On the right, Light reads the same pattern with <b>Raw Pattern</b> and sends a separate color ramp to <b>Emission</b>.</p>
+<p>Choose a state to compare the Blender renders.</p>
+<div class="choose" role="group" aria-label="Compare reference states" hidden><button type="button" aria-pressed="true" data-view="0">Scale 4</button><button type="button" aria-pressed="false" data-view="1">Scale 9</button><button type="button" aria-pressed="false" data-view="2">Light off</button><button type="button" aria-pressed="false" data-view="3">Hex Grid</button></div>
+</div></section><section class="lesson-film" id="reference-video"><div><figure class="record">
+<video controls muted playsinline preload="none" poster="../assets/recordings/08-reference.webp" src="../assets/recordings/08-reference.mp4" aria-label="Use one checker pattern for color and light"></video>
+<figcaption>Recorded in TLM 2.0 · 42 s</figcaption>
+<div class="clip-jumps" role="group" aria-label="Jump to a step in the video" hidden><button type="button" data-seek="5"><span>0:05</span> Scale</button><button type="button" data-seek="13"><span>0:13</span> Light off</button><button type="button" data-seek="19"><span>0:19</span> Raw Pattern</button><button type="button" data-seek="36"><span>0:36</span> Hex Grid</button></div>
+</figure></div><div><div class="kicker">Watch in Blender</div><h2>Change one pattern and watch both panels update.</h2><p>On <b>Tiles</b>, change Scale from 4 to 9. Hide <b>Light</b> to see which panel it controls. With <b>Raw Pattern</b> selected, Light reuses the pattern from Tiles and applies a cyan color ramp to Emission. Switch Tiles to <b>Hex Grid</b> to light up the cell borders.</p><a class="textlink" href="../watch.html#clip-reference">Watch the series <span aria-hidden="true">↗</span></a></div></section><section class="lesson"><div><img src="../assets/v2/cobalt11.webp" alt="Reuse a pattern for roughness" fetchpriority="high"><small>Material study · Reference</small></div><div><h2>Reuse a pattern for roughness</h2><ol><li>Make a Procedural layer with Noise. Name it Pigment and set its two ramp colors.</li><li>Add Reference above it and choose Pigment. Composed follows the processed color. Raw Pattern lets you set another ramp.</li><li>Choose Raw Pattern, pick two shades of gray and set Output to Roughness. Change Scale on Pigment. The color and reflections now follow the same pattern.</li></ol><aside>Keep the referenced source visible. Check Layers can help locate a missing or inactive input.</aside></div></section><section id="controls" class="chapter "><div class="kicker">Controls · Reference</div><h2>What to change next.</h2><p class="lead">Try one control at a time and compare with the layer hidden.</p><dl class="keys"><div><dt>Composed</dt><dd>Read the source with its processed color. Use this when the original ramp already isolates the detail you need.</dd></div><div><dt>Raw Pattern</dt><dd>Read the source pattern before its color ramp. Give the Reference its own colors, thresholds and channel destination.</dd></div><div><dt>Independent controls</dt><dd>Adjust opacity, blend and mask without changing the source. Keep the referenced layer available and use Check Layers to diagnose a broken link.</dd></div></dl></section><section class="band"><div class="kicker">Learn the stack</div><h2>Explore the layer types.</h2><div class="guidegrid"><a id="tab-fill" href="../layers/fill.html"><h3>Fill<span aria-hidden="true">↗</span></h3><p>Start with a solid color. Set Roughness, Metallic and other channels independently.</p></a><a id="tab-paint" href="../layers/paint.html"><h3>Paint<span aria-hidden="true">↗</span></h3><p>Paint a color or paint a mask on a UV image. With a mask, you can change the finish without repainting the shape.</p></a><a id="tab-procedural" href="../layers/procedural.html"><h3>Procedural<span aria-hidden="true">↗</span></h3><p>Choose Object, Generated or UV coordinates for a pattern. Use the Color Ramp to set its colors and transitions.</p></a><a id="tab-adjustment" href="../layers/adjustment.html"><h3>Adjustment<span aria-hidden="true">↗</span></h3><p>Use Hue/Saturation, Levels or Color Balance to adjust the layers below.</p></a><a id="tab-reference" href="../layers/reference.html"><h3>Reference<span aria-hidden="true">↗</span></h3><p>Reuse a layer’s finished color or give its original pattern a different color ramp.</p></a><a id="tab-group" href="../layers/group.html"><h3>Group<span aria-hidden="true">↗</span></h3><p>Group layers to control their opacity together. Use a surface block when those layers need their own shader.</p></a><a id="tab-signal" href="../layers/signal.html"><h3>Signal<span aria-hidden="true">↗</span></h3><p>Use one grayscale pattern for a mask, bump height or roughness in Mix A/B.</p></a></div></section>
+<section class="buy" id="get"><div><div class="kicker">Texture Layer Manager · 2.0</div><h2>Get TLM for Blender</h2><p>Choose your store. Each listing shows the current version, price and license.</p></div><div class="stores"><a href="https://eihort.gumroad.com/l/tlm" class="store">Gumroad <span aria-hidden="true">↗</span></a><a href="https://www.blendkit.com/asset-gallery-detail/0c579cdc-7c9d-4738-90f9-d22e0b6ff810/" class="store">BlendKit <span aria-hidden="true">↗</span></a><a href="https://superhivemarket.com/products/texture-layer-manager" class="store">Superhive <span aria-hidden="true">↗</span></a></div></section>
+</main><footer><div class="wrap"><a class="brand" href="../index.html"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><path fill="#f3a978" d="M1 12 20 2l19 10-19 10z"/><path fill="#ffc599" d="M1 20l5-3 14 8 14-8 5 3-19 10z"/><path fill="#ffe2c8" d="M1 28l5-3 14 8 14-8 5 3-19 10z"/></svg><span>Texture Layer Manager</span></a><div class="end"><a href="../watch.html">Video lessons</a><a href="../features.html#compatibility">Compatibility</a><a href="../privacy.html">Privacy</a><a href="../index.html#faq">FAQ</a><span>© Eihort</span></div></div></footer>
+</body></html>

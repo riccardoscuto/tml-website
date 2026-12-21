@@ -1,161 +1,24 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fill Layer — Texture Layer Manager</title>
-    <meta name="description" content="The Fill layer: flat, editable colour / roughness / metallic values with no image — the parametric base almost every material starts from. One fill can drive several channels at once.">
-    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="../css/fonts.css">
-    <link rel="stylesheet" href="../css/variables.css">
-    <link rel="stylesheet" href="../css/base.css">
-    <link rel="stylesheet" href="../css/layout.css">
-    <link rel="stylesheet" href="../css/components.css">
-    <link rel="stylesheet" href="../css/sections.css">
-    <link rel="stylesheet" href="../css/bento.css">
-    <link rel="stylesheet" href="../css/animations.css">
-    <link rel="stylesheet" href="../css/polish.css?v=6">
-    <link rel="stylesheet" href="../css/bold.css">
-</head>
-
-<body>
-    <nav class="nav nav--scrolled" id="nav">
-        <div class="nav__inner">
-            <a href="../index.html" class="nav__brand">
-                <svg class="nav__logo" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
-          <rect width="32" height="32" rx="6" fill="#ff6a3d"/>
-          <text x="16" y="22" text-anchor="middle" fill="#fff" font-size="14" font-weight="700" font-family="Inter,sans-serif">TL</text>
-        </svg>
-                <span class="nav__brand-text">Texture Layer Manager</span>
-            </a>
-            <div class="nav__links" id="nav-links">
-                <a href="../index.html#overview" class="nav__link">Overview</a>
-                <a href="../index.html#layer-types" class="nav__link">Layers</a>
-                <a href="../features.html" class="nav__link">Features</a>
-                <a href="../index.html#channels" class="nav__link">Output</a>
-                <a href="../index.html#pbr-channels" class="nav__link">PBR</a>
-                <a href="../index.html#export" class="nav__link">Export</a>
-            </div>
-            <div class="nav__actions">
-                <a href="https://eihort.gumroad.com/l/tlm" target="_blank" rel="noopener" class="btn btn--primary btn--sm nav__cta">Gumroad &mdash; $10.00</a>
-                <a href="https://superhivemarket.com/products/257563" target="_blank" rel="noopener" class="btn btn--outline btn--sm nav__cta">Superhive &mdash; $10.00</a>
-            </div>
-            <button class="nav__hamburger" id="nav-hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
-        </div>
-    </nav>
-
-    <main id="main">
-
-    <header class="section layerhero">
-        <div class="section__inner">
-            <a href="../index.html#layer-types" class="layerhero__back">&larr; All layer types</a>
-            <p class="section__eyebrow reveal">Layer Type &middot; Fill</p>
-            <h1 class="layerhero__title reveal">Fill Layer</h1>
-            <p class="layerhero__lead reveal">A flat, editable set of values &mdash; colour, roughness, metallic &mdash; with no image and no painting. It&rsquo;s the parametric base layer almost every material is built on top of.</p>
-        </div>
-    </header>
-
-    <section class="section">
-        <div class="section__inner layerdetail">
-            <div class="layerdetail__media reveal">
-                <video class="layerclip" controls autoplay muted loop playsinline poster="../assets/images/layers/fillSite.png">
-          <source src="../assets/videos/fillVideo.mp4" type="video/mp4">
-        </video>
-                <p class="layerclip__cap">A fill layer &mdash; roughness swept live from glossy to matte.</p>
-            </div>
-            <div class="layerdetail__text reveal">
-                <h2>What it does</h2>
-                <p>A fill layer holds uniform values: a base colour, a roughness amount, a metallic amount &mdash; sliders you can revisit at any time. There&rsquo;s no texture and no render cost; it&rsquo;s the flat foundation a stack starts from.</p>
-                <p>One fill can feed several channels at once, so a single layer can set the colour, the metallic and the roughness of your base material in one move &mdash; then everything above it (paint, procedurals, wear) composites on top.</p>
-            </div>
-        </div>
-    </section>
-
-    <section class="section blend-section">
-        <div class="section__inner">
-            <p class="section__eyebrow reveal">Controls</p>
-            <h2 class="section__title reveal">Three values, editable forever.</h2>
-            <div class="bento bento--grid reveal">
-                <div class="bento__tile">
-                    <h3>Base Color</h3>
-                    <p>A solid diffuse colour for the whole layer.</p>
-                </div>
-                <div class="bento__tile">
-                    <h3>Metallic</h3>
-                    <p>Dielectric to metal on one 0&ndash;1 slider.</p>
-                </div>
-                <div class="bento__tile">
-                    <h3>Roughness</h3>
-                    <p>Mirror-sharp through to fully matte.</p>
-                </div>
-                <div class="bento__tile">
-                    <h3>Multi-channel</h3>
-                    <p>One fill can drive Base Color, Metallic and Roughness together.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="section masks-section">
-        <div class="section__inner">
-            <p class="section__eyebrow reveal">In practice</p>
-            <h2 class="section__title reveal">The bottom of almost every stack.</h2>
-            <div class="branching__grid reveal">
-                <div class="branching__example">
-                    <span class="badge">Bronze base</span>
-                    <ul class="branching__list">
-                        <li><span class="branching__ch">Base Color</span> a warm brown.</li>
-                        <li><span class="branching__ch">Metallic</span> 1.0 &mdash; it&rsquo;s metal.</li>
-                        <li><span class="branching__ch">Roughness</span> 0.35 &mdash; a soft sheen.</li>
-                    </ul>
-                </div>
-                <div class="branching__example">
-                    <span class="badge">Good to know</span>
-                    <ul class="branching__list">
-                        <li><span class="branching__ch">Uniform</span> &mdash; the values are flat, so there&rsquo;s nothing to unwrap.</li>
-                        <li><span class="branching__ch">Free</span> &mdash; no texture memory, changes are instant.</li>
-                        <li><span class="branching__ch">Also a tint</span> &mdash; a low-opacity fill on top grades everything below.</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="section">
-        <div class="section__inner">
-            <h2 class="section__title reveal">The layer types</h2>
-            <div class="layernav reveal">
-                <a class="layernav__item" href="adjustment.html">Adjustment</a>
-                <a class="layernav__item layernav__item--active" href="fill.html">Fill</a>
-                <a class="layernav__item" href="paint.html">Paint</a>
-                <a class="layernav__item" href="procedural.html">Procedural</a>
-                <a class="layernav__item" href="reference.html">Reference</a>
-            </div>
-            <div style="text-align:center;margin-top:var(--space-8)">
-                <a href="https://eihort.gumroad.com/l/tlm" target="_blank" rel="noopener" class="btn btn--primary btn--lg">Get TLM on Gumroad &mdash; $10.00</a>
-            </div>
-        </div>
-    </section>
-
-    </main>
-
-    <footer class="footer">
-        <div class="footer__inner">
-            <div class="footer__brand">
-                <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
-          <rect width="32" height="32" rx="6" fill="#ff6a3d"/>
-          <text x="16" y="22" text-anchor="middle" fill="#fff" font-size="14" font-weight="700" font-family="Inter,sans-serif">TL</text>
-        </svg>
-                <span>Texture Layer Manager</span>
-            </div>
-            <div class="footer__links">
-                <a href="../index.html">Home</a><a href="https://eihort.gumroad.com/l/tlm" target="_blank" rel="noopener">Gumroad</a><a href="https://superhivemarket.com/products/257563" target="_blank" rel="noopener">Superhive</a><a href="../privacy.html">Privacy</a>
-            </div>
-            <p class="footer__copy">Made for Blender artists. &copy; 2026 Texture Layer Manager.</p>
-        </div>
-    </footer>
-    <script src="../js/main.js"></script>
-</body>
-
-</html>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fill layers | Texture Layer Manager 2.0</title><meta name="description" content="Start with a solid color. Set Roughness, Metallic and other channels independently.">
+<link rel="canonical" href="https://texturelayermanager.netlify.app/layers/fill.html">
+<meta property="og:url" content="https://texturelayermanager.netlify.app/layers/fill.html"><meta property="og:type" content="website">
+<meta property="og:title" content="Fill layers | Texture Layer Manager 2.0"><meta property="og:description" content="Start with a solid color. Set Roughness, Metallic and other channels independently.">
+<meta property="og:image" content="https://texturelayermanager.netlify.app/assets/v2/share.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#111313">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg"><link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/studio.css"><script defer src="../js/studio.js"></script>
+<link rel="stylesheet" href="../css/learn.css"><script defer src="../js/learn.js"></script></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="../index.html"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><path fill="#f3a978" d="M1 12 20 2l19 10-19 10z"/><path fill="#ffc599" d="M1 20l5-3 14 8 14-8 5 3-19 10z"/><path fill="#ffe2c8" d="M1 28l5-3 14 8 14-8 5 3-19 10z"/></svg><span>Texture Layer Manager</span></a><nav aria-label="Main"><a href="../watch.html">Watch</a><a href="../features.html">Features</a><a href="../materials.html">Materials</a><a href="../presets.html">Presets</a></nav><a href="#get" class="button mini">Get TLM <span aria-hidden="true">↘</span></a></div></header>
+<main id="main" class="wrap"><div class="layernav"><a class="textlink" href="../features.html#layer-types">All layer types <span aria-hidden="true">↗</span></a></div><div class="intro"><div class="kicker">Layer 01 / 07 · Fill</div><h1>Lay down a base finish.</h1><p class="lead">Start with a solid color. Set Roughness, Metallic and other channels independently.</p></div><section class="lesson-film"><div><figure class="record"><video controls muted playsinline preload="none" poster="../assets/recordings/05-fill.webp" src="../assets/recordings/05-fill.mp4" aria-label="Set a solid base color for the material."></video><figcaption>Recorded in TLM 1.2.8 · 15 s</figcaption></figure></div><div><div class="kicker">Watch in Blender</div><h2>Set a solid base color for the material.</h2><p>Choose Add Layer → Fill. Click the Color swatch and pick a deep teal. Keep Output on Base Color. Add more layers above it to build the finish.</p><a class="textlink" href="../watch.html#clip-fill">Watch the series <span aria-hidden="true">↗</span></a></div></section><section class="lesson"><div><img src="../assets/v2/s17-enamel.webp" alt="Try an enamel finish" fetchpriority="high"><small>Material study · Fill</small></div><div><h2>Try an enamel finish</h2><ol><li>Select a mesh and choose Add Layer → Fill. Choose a dark teal color and keep Output on Base Color.</li><li>Open PBR Channels and enable Roughness. Adjust it under a broad light to compare soft and sharp reflections.</li><li>Enable Bump under PBR Channels. Leave Use Signal off and click Add Noise for Bump. Lower Dist until the relief looks subtle.</li></ol><aside>A uniform color has no height variation. Turning on Bump alone can leave a flat Fill looking unchanged.</aside></div></section><section class="lesson-film" id="bump"><div><figure class="record">
+<video controls muted playsinline preload="none" poster="../assets/recordings/21-bump-fill.webp" src="../assets/recordings/21-bump-fill.mp4" aria-label="Use an existing Noise Signal for Bump on a Fill"></video>
+<figcaption>Recorded in TLM 2.0 · 15 s</figcaption>
+<div class="clip-jumps" role="group" aria-label="Jump to a step in the video" hidden><button type="button" data-seek="2"><span>0:02</span> Bump</button><button type="button" data-seek="5"><span>0:05</span> Use Signal</button><button type="button" data-seek="10"><span>0:10</span> Strength</button></div>
+</figure></div><div><div class="kicker">Watch in Blender · Bump</div><h2>Add fine relief to a smooth copper Fill.</h2><p>Select the <b>Fill</b> and turn on <b>PBR Channels → Bump</b>. Click <b>Use Signal</b>, choose <b>Bump Noise</b> and raise Strength (Str). The existing Signal supplies the height variation while the Fill keeps its color.</p>
+<p>Starting with just a Fill? Enable Bump, leave Use Signal off and click <b>Add Noise for Bump</b> to create and link a Signal in one step.</p>
+<p>Click <b>Bump</b> on the Fill to turn the relief off. The Signal stays in the list. Closing PBR Channels only hides the controls.</p></div></section><section id="controls" class="chapter "><div class="kicker">Controls · Fill</div><h2>What to change next.</h2><p class="lead">Try one control at a time and compare with the layer hidden.</p><dl class="keys"><div><dt>A full finish</dt><dd>Choose Base Color and add Metallic and Roughness values independently. All three follow the layer’s mask and opacity.</dd></div><div><dt>A light tint</dt><dd>Try a low-opacity Fill above several layers to tint the colors together. Switch off its extra PBR channels to preserve their values.</dd></div><div><dt>Relief on a Fill</dt><dd>Use Add Noise for Bump or pick an existing Signal. A constant Fill gives no variation in height on its own.</dd></div></dl></section><section class="band"><div class="kicker">Learn the stack</div><h2>Explore the layer types.</h2><div class="guidegrid"><a id="tab-fill" href="../layers/fill.html"><h3>Fill<span aria-hidden="true">↗</span></h3><p>Start with a solid color. Set Roughness, Metallic and other channels independently.</p></a><a id="tab-paint" href="../layers/paint.html"><h3>Paint<span aria-hidden="true">↗</span></h3><p>Paint a color or paint a mask on a UV image. With a mask, you can change the finish without repainting the shape.</p></a><a id="tab-procedural" href="../layers/procedural.html"><h3>Procedural<span aria-hidden="true">↗</span></h3><p>Choose Object, Generated or UV coordinates for a pattern. Use the Color Ramp to set its colors and transitions.</p></a><a id="tab-adjustment" href="../layers/adjustment.html"><h3>Adjustment<span aria-hidden="true">↗</span></h3><p>Use Hue/Saturation, Levels or Color Balance to adjust the layers below.</p></a><a id="tab-reference" href="../layers/reference.html"><h3>Reference<span aria-hidden="true">↗</span></h3><p>Reuse a layer’s finished color or give its original pattern a different color ramp.</p></a><a id="tab-group" href="../layers/group.html"><h3>Group<span aria-hidden="true">↗</span></h3><p>Group layers to control their opacity together. Use a surface block when those layers need their own shader.</p></a><a id="tab-signal" href="../layers/signal.html"><h3>Signal<span aria-hidden="true">↗</span></h3><p>Use one grayscale pattern for a mask, bump height or roughness in Mix A/B.</p></a></div></section>
+<section class="buy" id="get"><div><div class="kicker">Texture Layer Manager · 2.0</div><h2>Get TLM for Blender</h2><p>Choose your store. Each listing shows the current version, price and license.</p></div><div class="stores"><a href="https://eihort.gumroad.com/l/tlm" class="store">Gumroad <span aria-hidden="true">↗</span></a><a href="https://www.blendkit.com/asset-gallery-detail/0c579cdc-7c9d-4738-90f9-d22e0b6ff810/" class="store">BlendKit <span aria-hidden="true">↗</span></a><a href="https://superhivemarket.com/products/texture-layer-manager" class="store">Superhive <span aria-hidden="true">↗</span></a></div></section>
+</main><footer><div class="wrap"><a class="brand" href="../index.html"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><path fill="#f3a978" d="M1 12 20 2l19 10-19 10z"/><path fill="#ffc599" d="M1 20l5-3 14 8 14-8 5 3-19 10z"/><path fill="#ffe2c8" d="M1 28l5-3 14 8 14-8 5 3-19 10z"/></svg><span>Texture Layer Manager</span></a><div class="end"><a href="../watch.html">Video lessons</a><a href="../features.html#compatibility">Compatibility</a><a href="../privacy.html">Privacy</a><a href="../index.html#faq">FAQ</a><span>© Eihort</span></div></div></footer>
+</body></html>
